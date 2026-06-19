@@ -108,9 +108,6 @@ python backend/server.py
 | 步骤 | 截图 |
 |:-----|:-----|
 | 主界面概览 | ![主界面](docs/screenshots/2026-06-19_201623.jpg) |
-| 选择文件并处理 | ![处理界面](docs/screenshots/screenshot_preview.png) |
-| AI 审校结果 | ![审校界面](docs/screenshots/screenshot_final.png) |
-| 人工校对导出 | ![校对界面](docs/screenshots/screenshot_final2.png) |
 
 ### 使用流程
 

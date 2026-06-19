@@ -112,9 +112,6 @@ Open your browser and navigate to **http://localhost:8015**
 | Step | Screenshot |
 |:-----|:-----------|
 | Main Interface | ![Main UI](docs/screenshots/2026-06-19_201623.jpg) |
-| File Selection & Processing | ![Processing](docs/screenshots/screenshot_preview.png) |
-| AI Review Results | ![Review](docs/screenshots/screenshot_final.png) |
-| Manual Proofreading & Export | ![Proofreading](docs/screenshots/screenshot_final2.png) |
 
 ### Workflow
 
