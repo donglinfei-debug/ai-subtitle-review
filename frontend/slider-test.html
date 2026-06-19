@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head><title>Slider Test</title>
+<style>
+body { background:#f4f3ee; display:flex; align-items:center; justify-content:center; height:100vh; }
+.test-box { background:#fff; padding:32px; border-radius:8px; width:500px; }
+.progress-slider {
+  width:100%; -webkit-appearance:none; height:8px; border-radius:4px;
+  background:#d8d3c8; outline:none; cursor:pointer;
+}
+.progress-slider::-webkit-slider-thumb {
+  -webkit-appearance:none; width:18px; height:18px; border-radius:50%;
+  background:#c96442; border:2px solid #fff; cursor:pointer; box-shadow:0 1px 3px rgba(0,0,0,0.2);
+}
+</style>
+</head>
+<body>
+<div class="test-box">
+  <h3>Slider Debug</h3>
+  <input type="range" class="progress-slider" id="s" value="0" min="0" max="100">
+  <div id="log" style="margin-top:12px;font-size:13px;color:#5a554e;"></div>
+  <button onclick="window.audio = new Audio('https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3'); audio.play(); audio.addEventListener('timeupdate',()=>{if(!window.d){document.getElementById('s').value=(audio.currentTime/audio.duration)*100}document.getElementById('log').textContent='playing: '+Math.round(audio.currentTime)+'s drag='+window.d} )">Play</button>
+  <br><br>
+  <b>Test:</b> Drag the slider while audio plays. Watch the log.
+</div>
+<script>
+const s = document.getElementById('s');
+s.addEventListener('input', () => { window.d = true; if(window.audio) window.audio.currentTime = (s.value/100)*window.audio.duration; });
+s.addEventListener('change', () => { window.d = false; });
+document.addEventListener('mouseup', () => { setTimeout(()=>{window.d=false},200); });
+</script>
+</body>
+</html>

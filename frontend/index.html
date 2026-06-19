@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>字幕校对工具</title>
+  <!-- 应用布局样式 -->
+  <link rel="stylesheet" href="/static/css/style.css?v=5">
+</head>
+<body>
+
+  <!-- ═══ Header ═══ -->
+  <div class="header">
+    <h1>🎬 字幕校对工具</h1>
+    <div class="sub">选择音视频文件 → 自动生成字幕 → LLM 预审 → 人工校对 → 导出</div>
+  </div>
+
+  <!-- ═══ 步骤操作栏 ═══ -->
+  <div class="step-bar">
+    <span class="step-item">
+      <span class="step-num">①</span>
+      <span class="file-btn-wrap">
+        <button class="btn btn-primary btn-sm" id="fileBtn">选择文件</button>
+        <input type="file" id="fileInput" accept=".mp4,.avi,.mkv,.mov,.flv,.mp3,.wav,.m4a,.ogg,.flac,.aac">
+      </span>
+    </span>
+    <span class="step-arrow">→</span>
+    <span class="step-item">
+      <span class="step-num">②</span>
+      <button class="btn btn-primary btn-sm" id="processBtn" disabled>开始处理</button>
+    </span>
+    <span class="step-arrow">→</span>
+    <span class="step-item">
+      <span class="step-num">③</span>
+      <button class="btn btn-primary btn-sm btn-hidden" id="reviewBtn">LLM 审校</button>
+      <span class="step-placeholder" id="step3Placeholder">待处理</span>
+    </span>
+    <span class="step-arrow">→</span>
+    <span class="step-item">
+      <span class="step-num">④</span>
+      <button class="btn btn-primary btn-sm" id="exportBtn" disabled>导出修订后 SRT</button>
+    </span>
+    <span class="file-name" id="fileName"></span>
+  </div>
+
+  <!-- ═══ Progress ═══ -->
+  <div class="progress-bar" id="progressBar">
+    <div class="spinner"></div>
+    <span id="progressText">处理中...</span>
+  </div>
+
+  <!-- ═══ Main ═══ -->
+  <div class="main">
+    <div class="empty-state" id="emptyState">
+      <div>
+        <strong>📂 选择一个音视频文件开始</strong><br>
+        支持的格式：MP4 / AVI / MKV / MOV / FLV / MP3 / WAV / M4A<br><br>
+        流程：<br>
+        ① 选择文件 → ② 开始处理（自动提取音频 + 阿里云 fun-asr 识别）<br>
+        ③ LLM 审校 → 右侧显示优化结果 + 红色待修标记<br>
+        ④ 逐条修订完成 → 导出 SRT
+      </div>
+    </div>
+
+    <div class="main-content" id="mainContent" style="display:none">
+
+      <!-- ─── 全宽播放器（在列布局上方） ─── -->
+      <div class="player-section" id="playerSection">
+        <div class="player-row">
+          <button class="btn-play" id="playBtn" disabled>▶</button>
+          <input type="range" class="progress-slider" id="progressSlider" value="0" min="0" max="100">
+          <span class="time-display"><span id="currentTime">00:00</span> / <span id="totalTime">00:00</span></span>
+          <select class="speed-select" id="speedSelect">
+            <option value="0.5">0.5x</option>
+            <option value="0.75">0.75x</option>
+            <option value="1" selected>1x</option>
+            <option value="1.25">1.25x</option>
+            <option value="1.5">1.5x</option>
+            <option value="2">2x</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- ─── 三列布局 ─── -->
+      <div class="columns-row">
+
+      <!-- ─── 左：初次识别字幕 ─── -->
+      <div class="column column-left">
+        <div class="col-header">📄 初次识别字幕</div>
+        <div class="col-body" id="leftSubList"></div>
+      </div>
+
+      <!-- ─── 中：导航 ─── -->
+      <div class="column-center" id="centerNav">
+        <div class="center-nav">
+          <button class="btn btn-primary btn-sm nav-btn" id="prevBtn">← 上一处</button>
+          <button class="btn btn-primary btn-sm nav-btn" id="nextBtn">下一处 →</button>
+          <div class="nav-divider"></div>
+          <div class="nav-count">
+            <span class="num high" id="issueTotal">0</span>
+            处待修
+          </div>
+          <div class="nav-count">
+            已修 <span class="num fixed" id="issueFixed">0</span>
+          </div>
+          <div class="nav-divider"></div>
+          <div style="font-family:var(--font-ui);font-size:var(--text-caption);color:var(--text-muted);text-align:center">
+            点击红色标记项<br>打开修订面板
+          </div>
+        </div>
+      </div>
+
+      <!-- ─── 右：LLM 处理后字幕 ─── -->
+      <div class="column column-right">
+        <div class="col-header">🤖 LLM 优化字幕 <span id="rightStatus" style="font-family:var(--font-ui);font-weight:400;letter-spacing:0;text-transform:none;color:var(--text-muted);font-size:var(--text-caption)">（待审校）</span></div>
+        <!-- 右侧编辑面板（嵌入顶部的修订工具） -->
+        <div class="right-editor" id="rightEditor">
+          <div class="re-title">✏️ <span id="reTitle">修订字幕</span><button class="re-close" id="reClose" title="关闭">×</button></div>
+          <div class="re-original"><div class="re-label">原文</div><div id="reOriginal"></div></div>
+          <div class="re-issue" id="reIssue"></div>
+          <textarea id="reTextarea" placeholder="输入修正后的文本..."></textarea>
+          <div class="re-actions">
+            <button class="btn btn-primary btn-sm" id="reSkip">跳过</button>
+            <button class="btn btn-primary btn-sm" id="reKeep">不修订</button>
+            <button class="btn btn-primary btn-sm" id="reSubmit">提交修订</button>
+          </div>
+        </div>
+        <div class="col-body" id="rightSubList">
+          <div style="display:flex;align-items:center;justify-content:center;height:100%;color:var(--text-muted);font-family:var(--font-ui);font-size:var(--text-body);text-align:center;padding:40px" id="rightPlaceholder">
+            点击上方「LLM 审校」按钮<br>查看优化结果和待修标记
+          </div>
+        </div>
+      </div>
+
+      </div><!-- /columns-row -->
+    </div>
+  </div>
+
+  <!-- ═══ Bottom Bar ═══ -->
+  <div class="bottom-bar" id="bottomBar" style="display:none">
+    <div class="status-text">
+      共 <strong id="totalCount">0</strong> 条字幕
+    </div>
+  </div>
+
+  <!-- ═══ Editor Modal（已废弃，改用右侧编辑面板） ═══ -->
+
+  <!-- ═══ Scripts ═══ -->
+  <script src="/static/js/player.js?v=7"></script>
+  <script src="/static/js/editor.js?v=7"></script>
+  <script src="/static/js/app.js?v=7"></script>
+</body>
+</html>
