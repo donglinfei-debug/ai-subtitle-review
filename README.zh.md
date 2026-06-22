@@ -19,6 +19,17 @@
 
 一站式字幕工作台：上传音视频 → 阿里云通义听悟 fun-asr 自动识别 → DeepSeek AI 语义审校 → 三列对比界面人工校对 → 导出标准 SRT。**ASR + AI 审校 + 人工精修**全流程闭环。
 
+
+## 📌 为什么要做这个工具？
+
+**你需要给视频加字幕，但现有工具总差那么一点。**
+
+- **语音识别工具**（剪映等）只出原文——同音字错误（"账户"写成"帐护"）需要逐行手工修正
+- **纯手动校对**在文本编辑器里做，没有音频联动——你只能反复猜测原文到底说了什么
+- **AI 审校工具**都是独立的 App——无法嵌入 ASR 流程，文件在不同工具间导来导去
+
+**AI 字幕校对工具**把 ASR + AI 审校 + 人工校对整合到一个闭环工作台。一次上传，音视频联动校对，直出 SRT。
+
 ## 🏗️ 架构总览
 
 ```mermaid
@@ -135,6 +146,13 @@ ai-subtitle-review/
 | `ALIBABA_API_KEY` | 阿里云 DashScope Key（fun-asr） |
 | `DEEPSEEK_API_KEY` | DeepSeek API Key（语义审校） |
 
+
+
+---
+
+## 🔍 搜索关键词
+
+IBKR 期权自动化交易、Interactive Brokers Python API、期权交易机器人架构、铁鹰策略自动化、SPX 期权交易、IBKR API 连接管理、TWS API Python、IB Gateway 集成、期权链数据批量获取、限价单价格调整、交易风控防抖机制、飞书 Bot 消息推送、钉钉 Webhook 集成、Gmail AI 摘要通知、Google Apps Script 邮件监控、AI 字幕校对、ASR 语音识别、DeepSeek API 集成、阿里云通义听悟 fun-asr、字幕自动生成、Claude Code 规划技能、AI 结构化规划框架、GitHub 公开仓库预处理、开源项目安全清洗、密钥自动检测、公开仓库操作清单
 ## 📄 许可证
 
 MIT License © 2026 Ryan Dong

@@ -19,6 +19,17 @@
 
 An all-in-one subtitle workbench: upload audio/video, automatically transcribe with Alibaba Cloud fun-asr, review with DeepSeek AI, manually proofread in a three-column comparison UI, and export standard SRT. **ASR + AI Review + Manual Polish** — one closed loop.
 
+
+## 📌 Why This?
+
+**You need to add subtitles to your video, and none of the existing tools feel right.**
+
+- **ASR tools** (clipchamp, 剪映) output raw text — homophone errors like "账户" vs "帐护" require tedious manual line-by-line cleanup
+- **Manual proofreading** in a text editor gives you no audio sync — you keep guessing what was actually said
+- **AI proofreading tools** exist as standalone apps — they don't integrate with your ASR workflow, so you have to juggle files between tools
+
+**AI Subtitle Proofreading Tool** puts ASR + AI review + manual proofreading into one closed-loop workbench. Upload once, review with audio sync, export SRT.
+
 ## 🏗️ Architecture
 
 ```mermaid
@@ -135,6 +146,13 @@ ai-subtitle-review/
 | `ALIBABA_API_KEY` | Alibaba Cloud DashScope key (for fun-asr) |
 | `DEEPSEEK_API_KEY` | DeepSeek API key (for semantic review) |
 
+
+
+---
+
+## 🔍 Keywords & Search Terms
+
+**IBKR options trading automation**, **Interactive Brokers Python API**, **options trading bot architecture**, **Iron Condor strategy automation**, **SPX options trading**, **IBKR API connection management**, **automated options trading system**, **TWS API Python**, **IB Gateway integration**, **options chain data fetching**, **limit order price adjustment**, **trading risk control debounce**, **Feishu bot notification**, **DingTalk webhook integration**, **Gmail AI summary notification**, **Google Apps Script Gmail monitoring**, **AI subtitle proofreading**, **ASR speech recognition**, **DeepSeek API integration**, **Alibaba Cloud fun-asr**, **subtitle generation automation**, **Claude Code planning skill**, **AI structured planning framework**, **GitHub public-prep security scan**, **open source project sanitization**, **secret detection automation**, **public repository checklist**
 ## 📄 License
 
 MIT License © 2026 Ryan Dong
