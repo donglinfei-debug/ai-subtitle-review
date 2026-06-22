@@ -148,11 +148,20 @@ ai-subtitle-review/
 
 
 
----
+## ❓ FAQ
 
-## 🔍 Keywords & Search Terms
+**What audio/video formats are supported?**
+MP4, AVI, MKV, MOV, FLV, MP3, WAV, M4A and most common formats. The tool uses ffmpeg for audio extraction, so anything ffmpeg can read is supported.
 
-**IBKR options trading automation**, **Interactive Brokers Python API**, **options trading bot architecture**, **Iron Condor strategy automation**, **SPX options trading**, **IBKR API connection management**, **automated options trading system**, **TWS API Python**, **IB Gateway integration**, **options chain data fetching**, **limit order price adjustment**, **trading risk control debounce**, **Feishu bot notification**, **DingTalk webhook integration**, **Gmail AI summary notification**, **Google Apps Script Gmail monitoring**, **AI subtitle proofreading**, **ASR speech recognition**, **DeepSeek API integration**, **Alibaba Cloud fun-asr**, **subtitle generation automation**, **Claude Code planning skill**, **AI structured planning framework**, **GitHub public-prep security scan**, **open source project sanitization**, **secret detection automation**, **public repository checklist**
+**Do I need both fun-asr and DeepSeek API keys?**
+Yes. fun-asr (Alibaba Cloud) handles speech recognition; DeepSeek handles the semantic review pass. Both are required for the full ASR + AI review workflow.
+
+**Can I use this offline?**
+Not currently. Both fun-asr and DeepSeek are cloud APIs. An offline Whisper-based engine is on the roadmap.
+
+**How accurate is the AI review?**
+DeepSeek catches most homophone errors (e.g., "账户" vs "帐护") and broken sentences. It marks issues in red for manual confirmation — you stay in control.
+
 ## 📄 License
 
 MIT License © 2026 Ryan Dong
@@ -160,6 +169,23 @@ MIT License © 2026 Ryan Dong
 ## 🌟 Star History
 
 [![Star History Chart](https://api.star-history.com/svg?repos=donglinfei-debug/ai-subtitle-review&type=Date)](https://star-history.com/#donglinfei-debug/ai-subtitle-review&Date)
+
+
+
+## 👤 About the Author
+
+**Ryan Dong** — AI Product Manager & Full-Stack Developer
+
+I bridge the gap between AI capabilities and production-ready software. My work spans the full stack: from designing AI-powered product features and integrating LLM APIs, to building modular backend services and shipping clean, documented code.
+
+| Role | Focus |
+|:-----|:------|
+| 🧠 **AI Product Manager** | Product strategy, AI feature design, prompt engineering, model selection |
+| 💻 **Full-Stack Developer** | Python, FastAPI, Google Apps Script, automation pipelines, API integration |
+
+This repository is part of a personal toolbox — a growing collection of practical, reusable modules that solve real automation problems. Each project is designed to be independently useful and easily integrated into larger systems.
+
+📬 **donglinfei@gmail.com** — open to business discussions, collaborations, and recruiting inquiries.
 
 ## 📬 Contact
 

@@ -146,13 +146,20 @@ ai-subtitle-review/
 | `ALIBABA_API_KEY` | 阿里云 DashScope Key（fun-asr） |
 | `DEEPSEEK_API_KEY` | DeepSeek API Key（语义审校） |
 
+## ❓ 常见问题
 
+**支持哪些音视频格式？**
+MP4、AVI、MKV、MOV、FLV、MP3、WAV、M4A 等常见格式。底层使用 ffmpeg，ffmpeg 能读的都能处理。
 
----
+**需要同时配置 fun-asr 和 DeepSeek 两个 API Key 吗？**
+是的。fun-asr（阿里云通义听悟）负责语音识别，DeepSeek 负责语义审校，两者都需要。
 
-## 🔍 搜索关键词
+**支持离线使用吗？**
+目前不支持。fun-asr 和 DeepSeek 均为云端 API。离线 Whisper 引擎已在路线图中。
 
-IBKR 期权自动化交易、Interactive Brokers Python API、期权交易机器人架构、铁鹰策略自动化、SPX 期权交易、IBKR API 连接管理、TWS API Python、IB Gateway 集成、期权链数据批量获取、限价单价格调整、交易风控防抖机制、飞书 Bot 消息推送、钉钉 Webhook 集成、Gmail AI 摘要通知、Google Apps Script 邮件监控、AI 字幕校对、ASR 语音识别、DeepSeek API 集成、阿里云通义听悟 fun-asr、字幕自动生成、Claude Code 规划技能、AI 结构化规划框架、GitHub 公开仓库预处理、开源项目安全清洗、密钥自动检测、公开仓库操作清单
+**AI 审校准确率如何？**
+DeepSeek 能识别大多数同音字错误和断句问题，以红色标记待修项，最终由人工确认。
+
 ## 📄 许可证
 
 MIT License © 2026 Ryan Dong
@@ -160,6 +167,23 @@ MIT License © 2026 Ryan Dong
 ## 🌟 Star 历史
 
 [![Star History Chart](https://api.star-history.com/svg?repos=donglinfei-debug/ai-subtitle-review&type=Date)](https://star-history.com/#donglinfei-debug/ai-subtitle-review&Date)
+
+
+
+## 👤 关于作者
+
+**Ryan Dong** — AI 产品经理 & 全栈开发者
+
+我在 AI 能力与生产级软件之间架桥。工作覆盖全栈：从 AI 驱动的产品功能设计、LLM API 集成，到模块化的后端服务和干净、文档完整的代码交付。
+
+| 角色 | 专注领域 |
+|:-----|:---------|
+| 🧠 **AI 产品经理** | 产品策略、AI 功能设计、Prompt 工程、模型选型 |
+| 💻 **全栈开发者** | Python、FastAPI、Google Apps Script、自动化管线、API 集成 |
+
+本仓库是我个人工具箱的一部分——一个不断增长的、解决实际自动化问题的模块集合。每个项目设计为独立可用、易于集成到更大的系统中。
+
+📬 **donglinfei@gmail.com** — 欢迎商务合作、技术交流和招聘联系。
 
 ## 📬 联系方式
 
